@@ -1,0 +1,27 @@
+{
+  "singleQuote": false,
+  "bracketSpacing": true,
+  "trailingComma": "all",
+  "plugins": [
+    "prettier-plugin-svelte",
+    "prettier-plugin-tailwindcss"
+  ],
+  "printWidth": 70,
+  "bracketSameLine": false,
+  "proseWrap": "preserve",
+  "overrides": [
+    {
+      "files": "*.svelte",
+      "options": {
+        "parser": "svelte",
+        "proseWrap": "preserve",
+        "htmlWhitespaceSensitivity": "ignore",
+        "trailingComma": "all",
+        "bracketSameLine": false
+      }
+    }
+  ],
+  "tailwindStylesheet": "./src/routes/layout.css",
+  "tabWidth": 2,
+  "useTabs": false
+}

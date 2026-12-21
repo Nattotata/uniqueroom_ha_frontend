@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="fb" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#a9e7ff"/>
+      <stop offset="0.55" stop-color="#4aa8ff"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <g
+    stroke="#112138"
+    stroke-width="2.8"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  >
+    <!-- tail -->
+    <path d="M17 32 L3 19 Q9 32 3 45 Z" fill="#2563eb"/>
+    <!-- top fin -->
+    <path d="M30 17 Q29 4 45 14 Q37 17 35 21 Z" fill="#6fc0ff"/>
+    <!-- body -->
+    <ellipse cx="36" cy="33" rx="22" ry="16.5" fill="url(#fb)"/>
+    <!-- gill -->
+    <path d="M27 22 Q22 33 27 44" fill="none" stroke-width="2.2"/>
+    <!-- eye -->
+    <circle cx="45" cy="27" r="7.6" fill="#f7fbff"/>
+    <circle cx="46.6" cy="27.6" r="3.5" fill="#112138" stroke="none"/>
+    <circle cx="44.7" cy="25.6" r="1.2" fill="#f7fbff" stroke="none"/>
+    <!-- mouth -->
+    <path d="M43 40 Q48.5 44.5 54 39" fill="none"/>
+  </g>
+  <!-- gloss -->
+  <ellipse
+    cx="28"
+    cy="24"
+    rx="7.5"
+    ry="3.6"
+    fill="#ffffff"
+    opacity="0.55"
+    transform="rotate(-16 28 24)"
+  />
+</svg>
