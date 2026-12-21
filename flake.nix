@@ -30,9 +30,38 @@
     {
       lib.mkUi = mkUi;
 
-      packages = forAllSystems (system: {
-        default = mkUi nixpkgs.legacyPackages.${system} { };
+      packages = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          default = mkUi pkgs { };
+        }
+      );
+
+      # So `nix flake check` (and CI) proves the site still builds.
+      checks = forAllSystems (system: {
+        build = self.packages.${system}.default;
       });
+
+      formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}."nixfmt-rfc-style");
+
+      devShells = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          default = pkgs.mkShell {
+            packages = [
+              pkgs.nodejs
+              pkgs.just
+              pkgs."nixfmt-rfc-style"
+            ];
+          };
+        }
+      );
 
       # Wires the site into `services.home-assistant`: it exposes the built
       # package and its cache-busting version for the consumer to symlink and

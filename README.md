@@ -1,4 +1,4 @@
-# uniqueroom_ha_fe
+# uniqueroom_ha_frontend
 
 The escape-room GM frontend:
 a SvelteKit static site embedded in Home Assistant.
@@ -20,6 +20,9 @@ Both build it through the flake and pass their `game`.
 | `lib.mkUi { pkgs, game, basePath }` | the built static site, for a consumer that has `pkgs` |
 | `packages.<system>.default` | `mkUi` with the defaults, for a plain `nix build` |
 | `nixosModules.default` | wires the build into `services.home-assistant` (see below) |
+| `checks.<system>.build` | the site, so `nix flake check` proves it builds |
+| `formatter.<system>` | `nixfmt-rfc-style`, for `nix fmt` |
+| `devShells.<system>.default` | node, just and nixfmt |
 
 ```
 nix build                       # the site for the default game
@@ -37,14 +40,14 @@ The module does **not** touch the filesystem — the config dir's composition
 It exposes the built site and its cache-busting version:
 
 ```nix
-services.uniqueroom-ha-fe = {
+services.uniqueroom-ha-frontend = {
   enable = true;
   game = "pulpecen";
 };
 
 # then, in the consumer:
-#   config.services.uniqueroom-ha-fe.package  -> symlink into <config>/www
-#   config.services.uniqueroom-ha-fe.version  -> append as ?v= to the iframe URL
+#   config.services.uniqueroom-ha-frontend.package  -> symlink into <config>/www
+#   config.services.uniqueroom-ha-frontend.version  -> append as ?v= to the iframe URL
 ```
 
 ## Stack
@@ -250,11 +253,11 @@ In a NixOS consumer, import the flake and use the module instead
 
 ```nix
 # flake.nix
-inputs.uniqueroom-ha-fe.url = "github:Nattotata/uniqueroom_ha_fe";
+inputs.uniqueroom-ha-frontend.url = "github:Nattotata/uniqueroom_ha_frontend";
 # module
-services.uniqueroom-ha-fe = { enable = true; game = "pulpecen"; };
-# symlink config.services.uniqueroom-ha-fe.package into the config dir's www,
-# and version the iframe URL below with config.services.uniqueroom-ha-fe.version.
+services.uniqueroom-ha-frontend = { enable = true; game = "pulpecen"; };
+# symlink config.services.uniqueroom-ha-frontend.package into the config dir's www,
+# and version the iframe URL below with config.services.uniqueroom-ha-frontend.version.
 ```
 
 Show it either with a webpage card on a dashboard:

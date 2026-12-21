@@ -13,10 +13,10 @@
   ...
 }:
 let
-  cfg = config.services.uniqueroom-ha-fe;
+  cfg = config.services.uniqueroom-ha-frontend;
 in
 {
-  options.services.uniqueroom-ha-fe = {
+  options.services.uniqueroom-ha-frontend = {
     enable = lib.mkEnableOption "the uniqueroom escape-room frontend";
 
     game = lib.mkOption {
@@ -55,10 +55,10 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    services.uniqueroom-ha-fe.package = pkgs.callPackage ./package.nix {
+    services.uniqueroom-ha-frontend.package = pkgs.callPackage ./package.nix {
       inherit (cfg) game basePath;
     };
-    services.uniqueroom-ha-fe.version = builtins.substring 0 32 (
+    services.uniqueroom-ha-frontend.version = builtins.substring 0 32 (
       baseNameOf cfg.package.outPath
     );
   };

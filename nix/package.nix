@@ -15,7 +15,7 @@
   basePath ? "/local/ha-sandbox",
 }:
 buildNpmPackage rec {
-  pname = "uniqueroom-ha-fe";
+  pname = "uniqueroom-ha-frontend";
   version = "0.0.1";
 
   # The flake only copies tracked files, so node_modules, build and .svelte-kit
