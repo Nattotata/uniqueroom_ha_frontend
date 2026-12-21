@@ -289,3 +289,7 @@ panel_custom:
   reload, switch `adapter({ fallback: "index.html" })` in
   `vite.config.ts` for SPA mode.
 - Anything in `www/` is served without authentication.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

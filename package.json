@@ -2,6 +2,7 @@
   "name": "uniqueroom-ha-fe",
   "private": true,
   "version": "0.0.1",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "BASE_PATH= vite dev",
